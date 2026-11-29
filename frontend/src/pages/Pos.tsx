@@ -4,6 +4,7 @@ import type { Category, Extra, Product } from '@/types'
 import { useOrder } from '@/store/order'
 import { azn } from '@/lib/format'
 import { filterProducts } from '@/lib/products'
+import { loadFavorites, saveFavorites, sortFavoritesFirst, toggleFavorite } from '@/lib/favorites'
 import { Plus, Minus, Check, Trash2 } from 'lucide-react'
 import ShiftManager from '@/components/ShiftManager'
 
@@ -12,6 +13,7 @@ export default function Pos() {
   const [products, setProducts] = useState<Product[]>([])
   const [extras, setExtras] = useState<Extra[]>([])
   const [search, setSearch] = useState('')
+  const [favorites, setFavorites] = useState<number[]>(() => loadFavorites())
   const [activeCat, setActiveCat] = useState<number | 'all'>('all')
   const [submitting, setSubmitting] = useState(false)
   const [selectedProductId, setSelectedProductId] = useState<number | null>(null)
@@ -41,7 +43,18 @@ export default function Pos() {
     setProducts(data)
   }
 
-  const filtered = useMemo(() => filterProducts(products, search), [products, search])
+  const filtered = useMemo(
+    () => sortFavoritesFirst(filterProducts(products, search), favorites),
+    [products, search, favorites],
+  )
+
+  const onToggleFavorite = (id: number) => {
+    setFavorites((prev) => {
+      const next = toggleFavorite(prev, id)
+      saveFavorites(next)
+      return next
+    })
+  }
 
   const onSubmit = async (complete = true) => {
     if (order.items.length === 0) return
@@ -96,10 +109,10 @@ export default function Pos() {
         )}
         <div className="grid grid-cols-3 gap-4">
           {filtered.map((p, idx) => (
+            <div key={p.id} className="relative">
             <button 
-              key={p.id} 
               onClick={() => { order.addProduct(p); setSelectedProductId(p.id); setSelectedSize('M') }} 
-              className="group card p-5 text-left hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 stagger-item relative overflow-hidden"
+              className="group card w-full p-5 pr-14 text-left hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 stagger-item relative overflow-hidden"
               style={{ animationDelay: `${idx * 0.05}s` }}
             >
               <div className="absolute top-0 right-0 w-20 h-20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" style={{ background: 'rgba(107, 68, 35, 0.1)' }}></div>
@@ -112,6 +125,17 @@ export default function Pos() {
                 </div>
               </div>
             </button>
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(p.id)}
+              aria-pressed={favorites.includes(p.id)}
+              aria-label={favorites.includes(p.id) ? `Remove ${p.name} from favourites` : `Add ${p.name} to favourites`}
+              className="absolute top-2 right-2 z-20 flex h-11 w-11 items-center justify-center rounded-full text-2xl"
+              style={{ color: favorites.includes(p.id) ? '#F59E0B' : '#BDBDBD' }}
+            >
+              {favorites.includes(p.id) ? '★' : '☆'}
+            </button>
+            </div>
           ))}
         </div>
       </div>

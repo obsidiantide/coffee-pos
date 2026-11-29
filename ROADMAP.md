@@ -2,7 +2,7 @@
 
 ## A. Core Features
 - [ ] Split-payment (cash + card) at checkout
-- [x] Product search on the POS screen (favourites still open)
+- [x] Product search and favourites (pinned first, saved locally) on the POS screen
 - [ ] Low-stock indicators in admin menu
 
 ## B. Test Coverage
