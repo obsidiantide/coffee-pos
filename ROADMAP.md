@@ -8,7 +8,7 @@
 ## B. Test Coverage
 - [x] Vitest setup, cart store and formatters
 - [x] Auth store
-- [ ] Component tests for `ShiftManager` and `AddExpenseModal`
+- [ ] Component tests for `ShiftManager` (`AddExpenseModal` done, jsdom + Testing Library set up)
 - [x] Backend: analytics utilities (pytest)
 - [x] Backend: order model, pricing and preparation tracking (pytest; HTTP endpoints still open)
 
