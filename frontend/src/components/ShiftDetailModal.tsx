@@ -1,6 +1,7 @@
 import type { Shift } from '@/types'
 import { Calendar, Clock, DollarSign, TrendingUp, TrendingDown } from 'lucide-react'
 import ModalShell from './ModalShell'
+import { expectedCash, sharePercent } from '@/lib/shift'
 
 interface Props {
   shift: Shift
@@ -18,9 +19,7 @@ export default function ShiftDetailModal({ shift, onClose }: Props) {
     })
   }
 
-  const cashRemaining = shift.closing_cash 
-    ? Number(shift.closing_cash)
-    : Number(shift.opening_cash) + Number(shift.cash_sales) - Number(shift.total_expenses) - Number(shift.depot_amount)
+  const cashRemaining = expectedCash(shift)
 
   return (
     <ModalShell
@@ -86,14 +85,14 @@ export default function ShiftDetailModal({ shift, onClose }: Props) {
               <div className="text-sm text-gray-600 mb-1">Cash Sales</div>
               <div className="text-xl font-bold text-green-700">{Number(shift.cash_sales).toFixed(2)} AZN</div>
               <div className="text-xs text-gray-500 mt-1">
-                {shift.total_sales !== '0' ? ((Number(shift.cash_sales) / Number(shift.total_sales)) * 100).toFixed(1) : 0}%
+                {sharePercent(shift.cash_sales, shift.total_sales).toFixed(1)}%
               </div>
             </div>
             <div className="bg-blue-50 p-4 rounded-lg">
               <div className="text-sm text-gray-600 mb-1">Card Sales</div>
               <div className="text-xl font-bold text-blue-700">{Number(shift.card_sales).toFixed(2)} AZN</div>
               <div className="text-xs text-gray-500 mt-1">
-                {shift.total_sales !== '0' ? ((Number(shift.card_sales) / Number(shift.total_sales)) * 100).toFixed(1) : 0}%
+                {sharePercent(shift.card_sales, shift.total_sales).toFixed(1)}%
               </div>
             </div>
           </div>
