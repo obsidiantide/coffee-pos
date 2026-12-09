@@ -1,7 +1,7 @@
 # Roadmap
 
 ## A. Core Features
-- [ ] Split-payment (cash + card) at checkout
+- [x] Split-payment (cash + card) at checkout (validated in cents via `checkSplitPayment`)
 - [x] Product search and favourites (pinned first, saved locally) on the POS screen
 - [ ] Low-stock indicators in admin menu
 
