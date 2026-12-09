@@ -4,6 +4,7 @@ import type { Category, Extra, Product } from '@/types'
 import { useOrder } from '@/store/order'
 import { azn } from '@/lib/format'
 import { filterProducts } from '@/lib/products'
+import { checkSplitPayment } from '@/lib/payment'
 import { loadFavorites, saveFavorites, sortFavoritesFirst, toggleFavorite } from '@/lib/favorites'
 import { Plus, Minus, Check, Trash2 } from 'lucide-react'
 import ShiftManager from '@/components/ShiftManager'
@@ -339,13 +340,14 @@ export default function Pos() {
               onClick={() => {
                 const cash = Number(splitCash) || 0
                 const card = Number(splitCard) || 0
-                if (cash + card === order.total()) {
-                  order.setSplitPayment(cash, card)
+                const check = checkSplitPayment(cash, card, order.total())
+                if (check.ok) {
+                  order.setSplitPayment(check.cash, check.card)
                   setShowSplitModal(false)
                   setSplitCash('')
                   setSplitCard('')
                 } else {
-                  alert(`Total must equal ${azn(order.total())}`)
+                  alert(check.reason === 'negative' ? 'Amounts cannot be negative' : `Total must equal ${azn(order.total())}`)
                 }
               }}
               className="flex-1 px-4 py-3 rounded-lg font-semibold text-white transition-all"
