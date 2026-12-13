@@ -10,7 +10,9 @@
 - [x] Auth store
 - [x] Component tests for `ShiftManager` and `AddExpenseModal` (jsdom + Testing Library)
 - [x] Backend: analytics utilities (pytest)
-- [x] Backend: order model, pricing and preparation tracking (pytest; HTTP endpoints still open)
+- [x] Backend: order model, pricing and preparation tracking (pytest)
+- [x] Backend: order and report HTTP endpoints (permissions, scoping, totals)
+- [ ] Backend: shift and expense endpoints
 
 ## C. Architecture & Refactoring
 - [x] Extract shared modal shell from the Shift* modals
