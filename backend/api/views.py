@@ -3,10 +3,11 @@ from rest_framework.decorators import action
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.response import Response
-from django.db.models import Count, Sum, Q, F, DecimalField, ExpressionWrapper
+from django.db.models import Count, Sum, Q, F, Value, DecimalField, ExpressionWrapper
 from django.db.models.functions import TruncDate, Coalesce
 from django.utils import timezone
 from datetime import datetime, timedelta
+from decimal import Decimal
 from .models import Category, Product, Extra, Order, OrderItem, Shift, Expense
 from .serializers import (
     CategorySerializer, ProductSerializer, ExtraSerializer,
@@ -138,7 +139,7 @@ def sales_report(request):
 
     daily_sales = orders.annotate(day=TruncDate('created_at')).values('day').annotate(
         total_orders=Count('id'),
-        total_sales=Coalesce(Sum('total_amount'), 0)
+        total_sales=Coalesce(Sum('total_amount'), Value(Decimal('0.00')), output_field=DecimalField(max_digits=12, decimal_places=2))
     ).order_by('day')
 
     top_products = OrderItem.objects.filter(
@@ -152,7 +153,7 @@ def sales_report(request):
     ).order_by('-total_quantity')[:10]
 
     total_orders = orders.count()
-    total_sales = orders.aggregate(total=Coalesce(Sum('total_amount'), 0))['total']
+    total_sales = orders.aggregate(total=Coalesce(Sum('total_amount'), Value(Decimal('0.00')), output_field=DecimalField(max_digits=12, decimal_places=2)))['total']
 
     return Response({
         'summary': {
