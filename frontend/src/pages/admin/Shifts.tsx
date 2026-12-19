@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import { azn } from '@/lib/format'
 import type { Shift, Expense } from '@/types'
 import { Calendar, DollarSign, Edit, Eye } from 'lucide-react'
 import ShiftEditModal from '@/components/ShiftEditModal'
@@ -117,11 +118,11 @@ export default function Shifts() {
                 <div className="grid grid-cols-4 gap-3 mt-4">
                   <div className="bg-blue-50 p-3 rounded transition-all duration-200 hover:bg-blue-100 hover:shadow-sm">
                     <div className="text-xs text-gray-600 mb-1">Opening Cash</div>
-                    <div className="text-lg font-bold text-blue-700">{Number(shift.opening_cash).toFixed(2)} AZN</div>
+                    <div className="text-lg font-bold text-blue-700">{azn(shift.opening_cash)}</div>
                   </div>
                   <div className="bg-green-50 p-3 rounded transition-all duration-200 hover:bg-green-100 hover:shadow-sm">
                     <div className="text-xs text-gray-600 mb-1">Total Sales</div>
-                    <div className="text-lg font-bold text-green-700">{Number(shift.total_sales).toFixed(2)} AZN</div>
+                    <div className="text-lg font-bold text-green-700">{azn(shift.total_sales)}</div>
                   </div>
                   <div className="bg-purple-50 p-3 rounded transition-all duration-200 hover:bg-purple-100 hover:shadow-sm">
                     <div className="text-xs text-gray-600 mb-1">Cash / Card</div>
@@ -131,7 +132,7 @@ export default function Shifts() {
                   </div>
                   <div className="bg-red-50 p-3 rounded transition-all duration-200 hover:bg-red-100 hover:shadow-sm">
                     <div className="text-xs text-gray-600 mb-1">Expenses</div>
-                    <div className="text-lg font-bold text-red-700">{Number(shift.total_expenses).toFixed(2)} AZN</div>
+                    <div className="text-lg font-bold text-red-700">{azn(shift.total_expenses)}</div>
                   </div>
                 </div>
 
@@ -139,11 +140,11 @@ export default function Shifts() {
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <div className="bg-yellow-50 p-3 rounded">
                       <div className="text-xs text-gray-600 mb-1">Depot Amount</div>
-                      <div className="text-lg font-bold">{Number(shift.depot_amount).toFixed(2)} AZN</div>
+                      <div className="text-lg font-bold">{azn(shift.depot_amount)}</div>
                     </div>
                     <div className="bg-green-50 p-3 rounded">
                       <div className="text-xs text-gray-600 mb-1">Closing Cash</div>
-                      <div className="text-lg font-bold">{Number(shift.closing_cash).toFixed(2)} AZN</div>
+                      <div className="text-lg font-bold">{azn(shift.closing_cash)}</div>
                     </div>
                   </div>
                 )}

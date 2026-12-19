@@ -17,6 +17,7 @@
 ## C. Architecture & Refactoring
 - [x] Extract shared modal shell from the Shift* modals
 - [x] Replace `any` in API error handling with a typed `getErrorMessage` helper
+- [x] Use the shared `azn` formatter for shift amounts instead of inline `toFixed(2)` (ShiftReportModal and ShiftReportPanel still use local formatting)
 
 ## D. Performance & Polish
 - [x] Route-level code splitting for admin pages

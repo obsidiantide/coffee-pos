@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import { azn } from '@/lib/format'
 import { getErrorStatus } from '@/lib/errors'
 import type { Shift, ShiftReport } from '@/types'
 import { Clock, DollarSign, TrendingUp, AlertCircle, Plus } from 'lucide-react'
@@ -137,15 +138,15 @@ export default function ShiftManager() {
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-blue-50 p-3 rounded transition-all duration-200 hover:bg-blue-100 hover:shadow-sm animate-fadeIn">
             <div className="text-xs text-gray-600 mb-1">Total Sales</div>
-            <div className="text-lg font-bold text-blue-700">{Number(activeShift.total_sales).toFixed(2)} AZN</div>
+            <div className="text-lg font-bold text-blue-700">{azn(activeShift.total_sales)}</div>
           </div>
           <div className="bg-green-50 p-3 rounded transition-all duration-200 hover:bg-green-100 hover:shadow-sm animate-fadeIn" style={{ animationDelay: '0.1s' }}>
             <div className="text-xs text-gray-600 mb-1">Cash Sales</div>
-            <div className="text-lg font-bold text-green-700">{Number(activeShift.cash_sales).toFixed(2)} AZN</div>
+            <div className="text-lg font-bold text-green-700">{azn(activeShift.cash_sales)}</div>
           </div>
           <div className="bg-purple-50 p-3 rounded transition-all duration-200 hover:bg-purple-100 hover:shadow-sm animate-fadeIn" style={{ animationDelay: '0.2s' }}>
             <div className="text-xs text-gray-600 mb-1">Card Sales</div>
-            <div className="text-lg font-bold text-purple-700">{Number(activeShift.card_sales).toFixed(2)} AZN</div>
+            <div className="text-lg font-bold text-purple-700">{azn(activeShift.card_sales)}</div>
           </div>
         </div>
 

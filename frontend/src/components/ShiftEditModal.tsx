@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Shift } from '@/types'
+import { azn } from '@/lib/format'
 import ModalShell from './ModalShell'
 
 interface Props {
@@ -79,19 +80,19 @@ export default function ShiftEditModal({ shift, onClose, onSave }: Props) {
           <div className="text-sm font-semibold mb-2">Sales (Read-only)</div>
           <div className="flex justify-between text-sm">
             <span>Total Sales:</span>
-            <span className="font-medium">{Number(formData.total_sales).toFixed(2)} AZN</span>
+            <span className="font-medium">{azn(formData.total_sales)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span>Cash Sales:</span>
-            <span className="font-medium">{Number(formData.cash_sales).toFixed(2)} AZN</span>
+            <span className="font-medium">{azn(formData.cash_sales)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span>Card Sales:</span>
-            <span className="font-medium">{Number(formData.card_sales).toFixed(2)} AZN</span>
+            <span className="font-medium">{azn(formData.card_sales)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span>Total Expenses:</span>
-            <span className="font-medium">{Number(formData.total_expenses).toFixed(2)} AZN</span>
+            <span className="font-medium">{azn(formData.total_expenses)}</span>
           </div>
         </div>
 
