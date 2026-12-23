@@ -9,6 +9,7 @@
 - [x] Vitest setup, cart store and formatters
 - [x] Auth store
 - [x] Component tests for `ShiftManager` and `AddExpenseModal` (jsdom + Testing Library)
+- [x] Component tests for `ShiftReportModal` (expected cash, difference, submit)
 - [x] Backend: analytics utilities (pytest)
 - [x] Backend: order model, pricing and preparation tracking (pytest)
 - [x] Backend: order and report HTTP endpoints (permissions, scoping, totals)
