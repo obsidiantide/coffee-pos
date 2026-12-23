@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api } from '@/lib/api'
 import { Calendar, TrendingUp, DollarSign, Download } from 'lucide-react'
+import { azn } from '@/lib/format'
 
 interface ReportData {
   total_shifts: number
@@ -119,18 +120,18 @@ export default function ShiftReportPanel() {
                 <DollarSign size={16} className="text-green-600" />
                 <div className="text-xs text-gray-600">Total Sales</div>
               </div>
-              <div className="text-2xl font-bold text-green-700">{report.total_sales.toFixed(2)} AZN</div>
+              <div className="text-2xl font-bold text-green-700">{azn(report.total_sales)}</div>
             </div>
             <div className="bg-blue-50 p-4 rounded-lg border border-blue-200 transition-all duration-200 hover:shadow-md">
               <div className="text-xs text-gray-600 mb-2">Cash Sales</div>
-              <div className="text-xl font-bold text-blue-700">{report.cash_sales.toFixed(2)} AZN</div>
+              <div className="text-xl font-bold text-blue-700">{azn(report.cash_sales)}</div>
               <div className="text-xs text-gray-500 mt-1">
                 {report.total_sales > 0 ? ((report.cash_sales / report.total_sales) * 100).toFixed(1) : 0}%
               </div>
             </div>
             <div className="bg-purple-50 p-4 rounded-lg border border-purple-200 transition-all duration-200 hover:shadow-md">
               <div className="text-xs text-gray-600 mb-2">Card Sales</div>
-              <div className="text-xl font-bold text-purple-700">{report.card_sales.toFixed(2)} AZN</div>
+              <div className="text-xl font-bold text-purple-700">{azn(report.card_sales)}</div>
               <div className="text-xs text-gray-500 mt-1">
                 {report.total_sales > 0 ? ((report.card_sales / report.total_sales) * 100).toFixed(1) : 0}%
               </div>
@@ -140,11 +141,11 @@ export default function ShiftReportPanel() {
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-red-50 p-4 rounded-lg border border-red-200">
               <div className="text-xs text-gray-600 mb-2">Total Expenses</div>
-              <div className="text-xl font-bold text-red-700">{report.total_expenses.toFixed(2)} AZN</div>
+              <div className="text-xl font-bold text-red-700">{azn(report.total_expenses)}</div>
             </div>
             <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
               <div className="text-xs text-gray-600 mb-2">Total Depot</div>
-              <div className="text-xl font-bold text-yellow-700">{report.total_depot.toFixed(2)} AZN</div>
+              <div className="text-xl font-bold text-yellow-700">{azn(report.total_depot)}</div>
             </div>
           </div>
 
@@ -153,30 +154,30 @@ export default function ShiftReportPanel() {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-700">Opening Cash (First Shift):</span>
-                <span className="font-medium">{report.opening_cash.toFixed(2)} AZN</span>
+                <span className="font-medium">{azn(report.opening_cash)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-700">Total Revenue:</span>
-                <span className="font-medium text-green-600">+{report.total_sales.toFixed(2)} AZN</span>
+                <span className="font-medium text-green-600">+{azn(report.total_sales)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-700">Total Expenses:</span>
-                <span className="font-medium text-red-600">-{report.total_expenses.toFixed(2)} AZN</span>
+                <span className="font-medium text-red-600">-{azn(report.total_expenses)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-700">Total Depot:</span>
-                <span className="font-medium text-yellow-600">-{report.total_depot.toFixed(2)} AZN</span>
+                <span className="font-medium text-yellow-600">-{azn(report.total_depot)}</span>
               </div>
               <div className="border-t-2 border-gray-400 pt-2 mt-2 flex justify-between">
                 <span className="font-bold text-lg">Net Profit:</span>
                 <span className={`font-bold text-2xl ${report.net_profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                  {report.net_profit >= 0 ? '+' : ''}{report.net_profit.toFixed(2)} AZN
+                  {report.net_profit >= 0 ? '+' : ''}{azn(report.net_profit)}
                 </span>
               </div>
               {report.closing_cash !== undefined && (
                 <div className="flex justify-between bg-white/50 px-3 py-2 rounded">
                   <span className="font-semibold">Closing Cash (Last Shift):</span>
-                  <span className="font-bold">{report.closing_cash.toFixed(2)} AZN</span>
+                  <span className="font-bold">{azn(report.closing_cash)}</span>
                 </div>
               )}
             </div>

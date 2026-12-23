@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ShiftReport } from '@/types'
 import ModalShell from './ModalShell'
+import { azn } from '@/lib/format'
 
 interface Props {
   report: ShiftReport
@@ -36,32 +37,32 @@ export default function ShiftReportModal({ report, onClose, onConfirm, loading }
         <div className="space-y-3">
           <div className="flex justify-between py-2 border-b">
             <span className="text-gray-600">Остаток в кассе (начало)</span>
-            <span className="font-semibold">{openingCash.toFixed(2)} AZN</span>
+            <span className="font-semibold">{azn(openingCash)}</span>
           </div>
 
           <div className="flex justify-between py-2 border-b">
             <span className="text-gray-600">Продажа за сегодня (оборот)</span>
-            <span className="font-semibold">{totalSales.toFixed(2)} AZN</span>
+            <span className="font-semibold">{azn(totalSales)}</span>
           </div>
 
           <div className="bg-blue-50 p-3 rounded space-y-2">
             <div className="flex justify-between text-sm">
               <span>Продажа наличными</span>
-              <span className="font-medium">{cashSales.toFixed(2)} AZN</span>
+              <span className="font-medium">{azn(cashSales)}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span>Продажа картой</span>
-              <span className="font-medium">{cardSales.toFixed(2)} AZN</span>
+              <span className="font-medium">{azn(cardSales)}</span>
             </div>
             <div className="flex justify-between pt-2 border-t border-blue-200">
               <span className="font-semibold">Общая сумма за сегодня</span>
-              <span className="font-bold">{(cashSales + cardSales).toFixed(2)} AZN</span>
+              <span className="font-bold">{azn(cashSales + cardSales)}</span>
             </div>
           </div>
 
           <div className="flex justify-between py-2 border-b">
             <span className="text-gray-600">Расход за сегодня</span>
-            <span className="font-semibold text-red-600">{totalExpenses.toFixed(2)} AZN</span>
+            <span className="font-semibold text-red-600">{azn(totalExpenses)}</span>
           </div>
 
           <div>
@@ -79,7 +80,7 @@ export default function ShiftReportModal({ report, onClose, onConfirm, loading }
           <div className="bg-green-50 p-3 rounded">
             <div className="flex justify-between">
               <span className="font-semibold">Должно остаться наличных</span>
-              <span className="font-bold text-green-700">{expectedCash.toFixed(2)} AZN</span>
+              <span className="font-bold text-green-700">{azn(expectedCash)}</span>
             </div>
             <div className="text-xs text-gray-600 mt-1">
               = {openingCash.toFixed(2)} + {cashSales.toFixed(2)} - {totalExpenses.toFixed(2)} - {depot.toFixed(2)}
@@ -102,7 +103,7 @@ export default function ShiftReportModal({ report, onClose, onConfirm, loading }
           {closingCash && Math.abs(Number(closingCash) - expectedCash) > 0.01 && (
             <div className="bg-yellow-50 border border-yellow-200 p-3 rounded">
               <div className="text-sm font-medium text-yellow-800">
-                Разница: {(Number(closingCash) - expectedCash).toFixed(2)} AZN
+                Разница: {azn(Number(closingCash) - expectedCash)}
               </div>
             </div>
           )}
