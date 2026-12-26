@@ -2,6 +2,8 @@
 
 A production-ready, feature-rich Point of Sale system designed specifically for coffee shops. Built with modern technologies and best practices, this system streamlines operations from order taking to business analytics.
 
+**🌐 Live demo:** [coffee-pos-five.vercel.app](https://coffee-pos-five.vercel.app)
+
 ## ✨ Features
 
 ### 🎯 Core Functionality
