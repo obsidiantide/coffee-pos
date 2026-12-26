@@ -44,6 +44,9 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
     is_active = models.BooleanField(default=True)
     image = models.ImageField(upload_to='products/', blank=True, null=True)
+    # Stock tracking is optional: NULL quantity means the product is not tracked.
+    stock_quantity = models.PositiveIntegerField(null=True, blank=True)
+    low_stock_threshold = models.PositiveIntegerField(default=5)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -52,6 +55,11 @@ class Product(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.price} AZN"
+
+    @property
+    def is_low_stock(self):
+        """True when stock is tracked and at or below the low-stock threshold."""
+        return self.stock_quantity is not None and self.stock_quantity <= self.low_stock_threshold
     
     def get_price_for_size(self, size='M'):
         """Get price based on size"""

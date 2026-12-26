@@ -129,3 +129,25 @@ def test_sales_report_counts_only_completed_orders(admin, barista, latte):
 
     assert summary['total_orders'] == 1
     assert Decimal(str(summary['total_sales'])) == Decimal('15.00')
+
+
+def test_product_api_exposes_stock_and_low_stock_flag(barista):
+    category = Category.objects.create(name='Pastry')
+    Product.objects.create(
+        name='Croissant', price=Decimal('3.00'), category=category,
+        stock_quantity=2, low_stock_threshold=5,
+    )
+    Product.objects.create(
+        name='Muffin', price=Decimal('3.50'), category=category, stock_quantity=20,
+    )
+    Product.objects.create(name='Tea', price=Decimal('2.00'), category=category)
+
+    response = client_for(barista).get('/api/products/')
+    assert response.status_code == 200
+    rows = response.data['results'] if isinstance(response.data, dict) else response.data
+    by_name = {row['name']: row for row in rows}
+    assert by_name['Croissant']['is_low_stock'] is True
+    assert by_name['Croissant']['stock_quantity'] == 2
+    assert by_name['Muffin']['is_low_stock'] is False
+    assert by_name['Tea']['stock_quantity'] is None
+    assert by_name['Tea']['is_low_stock'] is False

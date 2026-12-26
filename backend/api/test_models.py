@@ -85,3 +85,25 @@ def test_mark_ready_computes_preparation_time(barista):
     assert order.status == 'ready'
     assert order.get_preparation_time() >= timedelta(minutes=4)
     assert order.get_preparation_time() < timedelta(minutes=5)
+
+
+@pytest.mark.parametrize(
+    'quantity, threshold, expected',
+    [
+        (None, 5, False),  # not tracked
+        (6, 5, False),
+        (5, 5, True),  # at the threshold counts as low
+        (0, 5, True),
+        (0, 0, True),
+    ],
+)
+def test_product_is_low_stock(quantity, threshold, expected):
+    category = Category.objects.create(name='Pastry')
+    product = Product.objects.create(
+        name='Croissant',
+        price=Decimal('3.00'),
+        category=category,
+        stock_quantity=quantity,
+        low_stock_threshold=threshold,
+    )
+    assert product.is_low_stock is expected

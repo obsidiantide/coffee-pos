@@ -16,6 +16,7 @@ class ExtraSerializer(serializers.ModelSerializer):
 
 class ProductSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
+    is_low_stock = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Product
