@@ -3,7 +3,8 @@
 ## A. Core Features
 - [x] Split-payment (cash + card) at checkout (validated in cents via `checkSplitPayment`)
 - [x] Product search and favourites (pinned first, saved locally) on the POS screen
-- [ ] Low-stock indicators in admin menu
+- [x] Low-stock indicators in admin menu (optional per-product stock, threshold, badge)
+- [ ] Decrement stock when an order is created
 
 ## B. Test Coverage
 - [x] Vitest setup, cart store and formatters

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 import type { Category, Product, Extra } from '@/types'
 import { azn } from '@/lib/format'
+import { parseStockInput, stockLabel } from '@/lib/stock'
 
 export default function AdminMenu() {
   const [tab, setTab] = useState<'products' | 'categories' | 'extras'>('products')
@@ -75,7 +76,14 @@ export default function AdminMenu() {
                 <div key={p.id} className="border rounded p-3 space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="font-medium">{p.name}</div>
+                      <div className="font-medium">
+                        {p.name}
+                        {p.is_low_stock && (
+                          <span className="ml-2 rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
+                            {stockLabel(p)}
+                          </span>
+                        )}
+                      </div>
                       <div className="text-sm text-gray-500">{p.category_name}</div>
                     </div>
                     <button className={`px-3 py-1 rounded ${p.is_active ? 'bg-green-600 text-white' : 'bg-gray-200'}`} onClick={() => toggleActive('product', p.id, p.is_active)}>{p.is_active ? 'Active' : 'Inactive'}</button>
@@ -93,6 +101,10 @@ export default function AdminMenu() {
                       <label className="text-xs text-gray-600">Large (L)</label>
                       <input type="number" step="0.01" defaultValue={p.price_large || ''} placeholder="-" className="w-full border rounded px-2 py-1" onBlur={(e) => api.patch(`/products/${p.id}/`, { price_large: e.target.value || null }).then(load)} />
                     </div>
+                  </div>
+                  <div className="text-sm">
+                    <label className="text-xs text-gray-600">Stock (empty = not tracked)</label>
+                    <input type="number" min="0" step="1" defaultValue={p.stock_quantity ?? ''} placeholder="-" className="w-full border rounded px-2 py-1" onBlur={(e) => api.patch(`/products/${p.id}/`, { stock_quantity: parseStockInput(e.target.value) }).then(load)} />
                   </div>
                 </div>
               ))}

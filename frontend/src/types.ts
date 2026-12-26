@@ -27,6 +27,9 @@ export interface Product {
   category_name?: string
   is_active: boolean
   image?: string | null
+  stock_quantity?: number | null
+  low_stock_threshold?: number
+  is_low_stock?: boolean
 }
 
 export interface Extra {
