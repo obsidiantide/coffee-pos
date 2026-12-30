@@ -151,3 +151,40 @@ def test_product_api_exposes_stock_and_low_stock_flag(barista):
     assert by_name['Muffin']['is_low_stock'] is False
     assert by_name['Tea']['stock_quantity'] is None
     assert by_name['Tea']['is_low_stock'] is False
+
+
+def test_order_decrements_tracked_product_stock(barista):
+    category = Category.objects.create(name='Bakery')
+    croissant = Product.objects.create(
+        name='Croissant', price=Decimal('3.00'), category=category, stock_quantity=10
+    )
+    tea = Product.objects.create(name='Tea', price=Decimal('2.00'), category=category)
+    payload = {
+        'payment_type': 'cash',
+        'items': [
+            {'product': croissant.id, 'quantity': 2, 'size': 'M'},
+            {'product': croissant.id, 'quantity': 3, 'size': 'M'},
+            {'product': tea.id, 'quantity': 4, 'size': 'M'},
+        ],
+    }
+    response = client_for(barista).post('/api/orders/', payload, format='json')
+    assert response.status_code == 201
+    croissant.refresh_from_db()
+    tea.refresh_from_db()
+    assert croissant.stock_quantity == 5
+    assert tea.stock_quantity is None
+
+
+def test_order_exceeding_stock_is_rejected_and_changes_nothing(barista):
+    category = Category.objects.create(name='Bakery')
+    croissant = Product.objects.create(
+        name='Croissant', price=Decimal('3.00'), category=category, stock_quantity=2
+    )
+    response = client_for(barista).post(
+        '/api/orders/', order_payload(croissant, quantity=3), format='json'
+    )
+    assert response.status_code == 400
+    assert 'Croissant' in str(response.json())
+    croissant.refresh_from_db()
+    assert croissant.stock_quantity == 2
+    assert Order.objects.count() == 0

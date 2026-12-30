@@ -1,3 +1,4 @@
+from django.db import transaction
 from rest_framework import serializers
 from .models import Category, Product, Extra, Order, OrderItem, OrderItemExtra, Shift, Expense
 
@@ -71,6 +72,31 @@ class OrderCreateSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         items_data = validated_data.pop('items')
         user = validated_data.pop('user', None) or self.context['request'].user
+        with transaction.atomic():
+            self._reserve_stock(items_data)
+            return self._create_order(user, items_data, validated_data)
+
+    @staticmethod
+    def _reserve_stock(items_data):
+        """Decrement stock of tracked products; reject orders that exceed it."""
+        requested = {}
+        for item_data in items_data:
+            product_id = item_data['product']
+            requested[product_id] = requested.get(product_id, 0) + item_data['quantity']
+
+        products = Product.objects.select_for_update().filter(
+            pk__in=requested, stock_quantity__isnull=False
+        )
+        for product in products:
+            quantity = requested[product.pk]
+            if quantity > product.stock_quantity:
+                raise serializers.ValidationError(
+                    {'items': f'Not enough stock for {product.name}: {product.stock_quantity} left'}
+                )
+            product.stock_quantity -= quantity
+            product.save(update_fields=['stock_quantity'])
+
+    def _create_order(self, user, items_data, validated_data):
         order = Order.objects.create(user=user, **validated_data)
 
         for item_data in items_data:

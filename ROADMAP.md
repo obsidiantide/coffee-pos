@@ -4,7 +4,7 @@
 - [x] Split-payment (cash + card) at checkout (validated in cents via `checkSplitPayment`)
 - [x] Product search and favourites (pinned first, saved locally) on the POS screen
 - [x] Low-stock indicators in admin menu (optional per-product stock, threshold, badge)
-- [ ] Decrement stock when an order is created
+- [x] Decrement stock when an order is created (rejects orders above available stock)
 
 ## B. Test Coverage
 - [x] Vitest setup, cart store and formatters
