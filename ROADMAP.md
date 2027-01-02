@@ -5,6 +5,7 @@
 - [x] Product search and favourites (pinned first, saved locally) on the POS screen
 - [x] Low-stock indicators in admin menu (optional per-product stock, threshold, badge)
 - [x] Decrement stock when an order is created (rejects orders above available stock)
+- [x] Restore stock when an order is cancelled
 
 ## B. Test Coverage
 - [x] Vitest setup, cart store and formatters

@@ -128,6 +128,29 @@ class OrderUpdateSerializer(serializers.ModelSerializer):
         model = Order
         fields = ('status',)
 
+    def update(self, instance, validated_data):
+        cancelling = (
+            validated_data.get('status') == 'cancelled' and instance.status != 'cancelled'
+        )
+        with transaction.atomic():
+            if cancelling:
+                self._restore_stock(instance)
+            return super().update(instance, validated_data)
+
+    @staticmethod
+    def _restore_stock(order):
+        """Return the quantities of a cancelled order to tracked products."""
+        returned = {}
+        for item in order.items.all():
+            returned[item.product_id] = returned.get(item.product_id, 0) + item.quantity
+
+        products = Product.objects.select_for_update().filter(
+            pk__in=returned, stock_quantity__isnull=False
+        )
+        for product in products:
+            product.stock_quantity += returned[product.pk]
+            product.save(update_fields=['stock_quantity'])
+
 
 class ProductCreateUpdateSerializer(serializers.ModelSerializer):
     class Meta:

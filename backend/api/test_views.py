@@ -188,3 +188,44 @@ def test_order_exceeding_stock_is_rejected_and_changes_nothing(barista):
     croissant.refresh_from_db()
     assert croissant.stock_quantity == 2
     assert Order.objects.count() == 0
+
+
+def _order_with_stock(barista, stock=10, quantity=4):
+    category = Category.objects.create(name='Bakery')
+    croissant = Product.objects.create(
+        name='Croissant', price=Decimal('3.00'), category=category, stock_quantity=stock
+    )
+    response = client_for(barista).post(
+        '/api/orders/', order_payload(croissant, quantity=quantity), format='json'
+    )
+    assert response.status_code == 201
+    return croissant, Order.objects.get().id
+
+
+def test_cancelling_order_restores_tracked_stock(barista, admin):
+    croissant, order_id = _order_with_stock(barista)
+    croissant.refresh_from_db()
+    assert croissant.stock_quantity == 6
+
+    response = client_for(admin).patch(
+        f'/api/orders/{order_id}/', {'status': 'cancelled'}, format='json'
+    )
+    assert response.status_code == 200
+    croissant.refresh_from_db()
+    assert croissant.stock_quantity == 10
+
+
+def test_cancelling_twice_restores_stock_only_once(barista, admin):
+    croissant, order_id = _order_with_stock(barista)
+    admin_client = client_for(admin)
+    for _ in range(2):
+        admin_client.patch(f'/api/orders/{order_id}/', {'status': 'cancelled'}, format='json')
+    croissant.refresh_from_db()
+    assert croissant.stock_quantity == 10
+
+
+def test_other_status_changes_do_not_touch_stock(barista, admin):
+    croissant, order_id = _order_with_stock(barista)
+    client_for(admin).patch(f'/api/orders/{order_id}/', {'status': 'ready'}, format='json')
+    croissant.refresh_from_db()
+    assert croissant.stock_quantity == 6
